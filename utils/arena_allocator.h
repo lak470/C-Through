@@ -1,6 +1,5 @@
 #pragma once
 #include <stdlib.h>
-#include <string.h>
 #include <stdio.h>
 
 #define KB 1024
