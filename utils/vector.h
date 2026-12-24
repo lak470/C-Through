@@ -12,7 +12,7 @@ typedef struct{
     size_t element_size; 
 }Vector;
 
-void initialize_vector(Vector *v, size_t elem_size){
+void initialize_vector(Vector *v, const size_t elem_size){
     v->element_size = elem_size;
     v->cap = 0;
     v->len = 0;
@@ -41,7 +41,7 @@ void push_vector(Vector *v, const void *element){
     v->len++;
 }
 
-void *get_element(const Vector *v , size_t n){
+void *get_element(const Vector *v , const size_t n){
     if(n >= v->len){
         fprintf(stderr, "Internal Error: Vector index (%zu) out of range(length %d)\n" , n , v->len);
         exit(2);

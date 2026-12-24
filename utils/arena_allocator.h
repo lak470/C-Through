@@ -16,7 +16,7 @@ typedef struct{
     Block *current_block;
 }Arena;
 
-Block *block_initialize(size_t size, size_t used, Block *next){
+Block *block_initialize(const size_t size,const size_t used,Block *next){
     Block *b = (Block *)malloc(sizeof(Block));
     if(b == NULL){
         fprintf(stderr, "Internal error: Memory allocation Failure\n");
@@ -37,7 +37,7 @@ void initialize_arena(Arena *a){
     a->current_block = block_initialize(block_size_default , 0 , NULL);
 }
 
-void *arena_alloc(Arena *a, size_t n){
+void *arena_alloc(Arena *a, const size_t n){
 
     if( n > a->current_block->cap - a->current_block->used){
         size_t size = (n > block_size_default)? n : block_size_default;

@@ -4,7 +4,7 @@
 #include <stdarg.h>
 
 // in case an error appears due to a '\n' pass 1 postion before it so it displays the correct line
-void disp_error(const char *source, int line , int col , int position , int err_code , const char *messgae , ... ){
+void disp_error(const char *source, int line , int col , int position , const int err_code , const char *messgae , ... ){
     fprintf( stderr ,"Error at line %d , Column %d\n" , line , col);
     va_list msg;
     va_start(msg , messgae);
@@ -42,4 +42,34 @@ void disp_error(const char *source, int line , int col , int position , int err_
     }
     fprintf(stderr,"^\n");
     exit(err_code);
+}
+
+void printf_escape_characaters_output(const char *source){
+    int i = 0;
+    while(source[i] != '\0'){
+        switch(source[i]){
+            case '\n': 
+                printf("\\n");  
+                break;
+            case '\r': 
+                printf("\\r");  
+                break;
+            case '\t': 
+                printf("\\t");  
+                break;
+            case '\\': 
+                printf("\\\\"); 
+                break;
+            case '\"': 
+                printf("\\\""); 
+                break;
+            case '\'': 
+                printf("\\'");  
+                break;
+            default:
+                printf("%c" , source[i]);
+                break;
+        }
+        i++;
+    }
 }
